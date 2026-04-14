@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Table Comparison</title>
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #2c5364, #00c9a7);
+        color: #eafff8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 30px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        width: 80%;
+        max-width: 900px;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        color: #00ffd5;
+    }
+
+    .btn-group {
+        margin-bottom: 15px;
+    }
+
+    button {
+        margin: 5px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        background: linear-gradient(135deg, #00c9a7, #0077b6);
+        color: white;
+        font-weight: bold;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(135deg, #00ffd5, #0096c7);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #ffffff;
+        color: #333;
+    }
+
+    th {
+        background: #0077b6;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #e0f7f5;
+    }
+
+    tr:nth-child(odd) {
+        background-color: #f4fffd;
+    }
+
+    tr:hover {
+        background-color: #00c9a7;
+        color: white;
+        transition: 0.2s;
+    }
+
+    #method {
+        margin-top: 12px;
+        font-weight: bold;
+        color: #a0fff3;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Product Comparison</h1>
+
+    <div class="btn-group">
+        <button onclick="loadInnerHTML()">Load (innerHTML)</button>
+        <button onclick="loadDOM()">Load (DOM)</button>
+        <button onclick="clearTable()">Clear</button>
+    </div>
+
+    <table id="productTable">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <p id="method"></p>
+</div>
+
+<script>
+const products = [
+    {name: "Chair", price: 1500, category: "Furniture"},
+    {name: "Table", price: 4000, category: "Furniture"},
+    {name: "Dresser", price: 2000, category: "Furniture"},
+    {name: "Cabinet", price: 6500, category: "Furniture"},
+    {name: "Cup board", price:1000, category: "Furniture"}
+];
+
+function loadInnerHTML() {
+    const tbody = document.querySelector("#productTable tbody");
+    let rows = "";
+
+    products.forEach(p => {
+        rows += `
+            <tr>
+                <td>${p.name}</td>
+                <td>₱${p.price}</td>
+                <td>${p.category}</td>
+            </tr>
+        `;
+    });
+
+    tbody.innerHTML = rows;
+    document.getElementById("method").textContent = "Method Used: innerHTML";
+}
+
+function loadDOM() {
+    const tbody = document.querySelector("#productTable tbody");
+    tbody.innerHTML = "";
+
+    products.forEach(p => {
+        const row = document.createElement("tr");
+
+        const name = document.createElement("td");
+        name.textContent = p.name;
+
+        const price = document.createElement("td");
+        price.textContent = `₱${p.price}`;
+
+        const category = document.createElement("td");
+        category.textContent = p.category;
+
+        row.appendChild(name);
+        row.appendChild(price);
+        row.appendChild(category);
+
+        tbody.appendChild(row);
+    });
+
+    document.getElementById("method").textContent = "Method Used: DOM Methods";
+}
+
+function clearTable() {
+    document.querySelector("#productTable tbody").innerHTML = "";
+    document.getElementById("method").textContent = "";
+}
+</script>
+
+</body>
+</html>
